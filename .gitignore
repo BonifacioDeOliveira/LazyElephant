@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-sidecar/
+venv/
+.env
+
+# PyInstaller sidecar build output
+backend/build/
+backend/dist/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# Rust / Tauri build artifacts
+frontend/src-tauri/target/
+frontend/src-tauri/gen/
+# The sidecar binary is built locally per-platform, never committed.
+frontend/src-tauri/binaries/
+
+# Editors / OS
+.DS_Store
+.idea/
+*.swp
+
+# Claude local settings (machine-specific)
+.claude/settings.local.json
