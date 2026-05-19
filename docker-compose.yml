@@ -1,0 +1,40 @@
+# OPTIONAL. LazyElephant is a desktop app that connects to YOUR PostgreSQL.
+# This file only provides a throwaway demo database for people who want to
+# try the tool without pointing it at a real one.
+#
+#   docker compose up -d demo-db
+#   # then connect from the app's Connection page with:
+#   # postgresql://lazy:lazy@localhost:5432/lazyelephant_demo
+#
+# The seed data is deliberately imperfect (an unused index, a table with no
+# primary key, an unindexed JSONB column, leading-wildcard text search) so
+# the Recommendations page has something honest to show.
+
+services:
+  demo-db:
+    image: postgres:16
+    container_name: lazyelephant-demo-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lazy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lazy}
+      POSTGRES_DB: ${POSTGRES_DB:-lazyelephant_demo}
+    # Enable pg_stat_statements so the query/recommendation features work.
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_preload_libraries=pg_stat_statements"
+      - "-c"
+      - "pg_stat_statements.track=all"
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - lazyelephant_demo_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lazy}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  lazyelephant_demo_data:
